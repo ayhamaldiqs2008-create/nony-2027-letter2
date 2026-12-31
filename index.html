@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إلى نور — رسالة العام الجديد ٢٠٢٧</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper-top: #f7f4ee;
+      --paper-mid: #f2ede3;
+      --paper-bottom: #eae3d5;
+      --ink: #2b2523;
+      --muted: #6e635e;
+      --wax-light: #a82834;
+      --wax-dark: #5c1018;
+      --line: rgba(92, 16, 24, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      color: var(--ink);
+      font-family: "Amiri", "Tajawal", serif;
+      background-color: var(--paper-mid);
+      background-image:
+        repeating-linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.25) 0px,
+          rgba(255, 255, 255, 0.25) 2px,
+          rgba(43, 37, 35, 0.018) 3px,
+          rgba(43, 37, 35, 0.018) 6px
+        ),
+        linear-gradient(180deg, var(--paper-top), var(--paper-mid) 56%, var(--paper-bottom));
+      overflow-x: hidden;
+    }
+
+    .font-calligraphy {
+      font-family: "Aref Ruqaa", "Amiri", serif;
+    }
+
+    .font-ui {
+      font-family: "Tajawal", sans-serif;
+    }
+
+    .cover {
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .cover.is-hidden {
+      opacity: 0;
+      transform: translateY(-16px);
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      visibility: hidden;
+    }
+
+    .paragraph {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+
+    .paragraph.shown {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .signature {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.95s ease 0.2s, transform 0.95s ease 0.2s;
+    }
+
+    .signature.shown {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .seal-dock {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translate(-50%, -26vh);
+      transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 30;
+    }
+
+    .seal-dock.docked {
+      transform: translate(-50%, 0);
+    }
+
+    .wax-seal {
+      position: relative;
+      width: 94px;
+      height: 94px;
+      border-radius: 9999px;
+      border: 2px solid rgba(255, 224, 190, 0.38);
+      background: radial-gradient(circle at 32% 28%, var(--wax-light), var(--wax-dark) 78%);
+      box-shadow:
+        0 12px 26px rgba(55, 8, 14, 0.35),
+        inset 0 2px 6px rgba(255, 255, 255, 0.24);
+      color: #f9e6d8;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 0.25s ease;
+    }
+
+    .wax-seal:hover {
+      transform: scale(1.06);
+    }
+
+    .wax-seal:active {
+      transform: scale(0.96);
+    }
+
+    .wax-seal::after {
+      content: "✿";
+      position: absolute;
+      inset: 8px;
+      border-radius: 9999px;
+      border: 1px dashed rgba(249, 230, 216, 0.45);
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      pointer-events: none;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 132px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: #2b2523;
+      color: #f7f4ee;
+      padding: 8px 18px;
+      border-radius: 9999px;
+      font-size: 0.86rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 40;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body class="min-h-screen px-4 pt-6 pb-36">
+  <main class="max-w-[740px] mx-auto flex flex-col items-center">
+    <!-- شريط الأدوات العلوي -->
+    <nav
+      class="font-ui w-full flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-8"
+      aria-label="أدوات الرسالة"
+    >
+      <button
+        id="revealAllBtn"
+        type="button"
+        class="px-4 py-2 rounded-full text-xs sm:text-sm bg-white/70 hover:bg-white text-[#2b2523] border border-[#5c1018]/15 transition cursor-pointer"
+      >
+        إظهار الرسالة كاملة
+      </button>
+      <button
+        id="copyBtn"
+        type="button"
+        class="px-4 py-2 rounded-full text-xs sm:text-sm bg-white/70 hover:bg-white text-[#2b2523] border border-[#5c1018]/15 transition cursor-pointer"
+      >
+        نسخ النص
+      </button>
+      <button
+        id="resetBtn"
+        type="button"
+        class="px-4 py-2 rounded-full text-xs sm:text-sm bg-white/70 hover:bg-white text-[#5c1018] font-medium border border-[#5c1018]/20 transition cursor-pointer"
+      >
+        إعادة الختم
+      </button>
+    </nav>
+
+    <!-- الغلاف الأولي -->
+    <section id="cover" class="cover text-center mt-[10vh] px-3" aria-label="غلاف الرسالة">
+      <h1 class="font-calligraphy text-[2rem] sm:text-[2.7rem] leading-[1.55] text-[#241d1b]">
+        إلى نور، حبيبتي ورفيقة قلبي..
+      </h1>
+      <p class="mt-3 text-base sm:text-lg text-[#6e635e]">
+        مع إطلالة العام الجديد ٢٠٢٧ — اضغطي على الختم لفتح الرسالة
+      </p>
+    </section>
+
+    <!-- نص الرسالة الكامل -->
+    <article id="letter" class="hidden w-full flex-col gap-7 px-2 sm:px-6" aria-label="رسالة إلى نور">
+      <header class="text-center pb-4 border-b border-[#5c1018]/15">
+        <h2 class="font-calligraphy text-[1.75rem] sm:text-[2.25rem] text-[#241d1b]">
+          إلى نور الغالية..
+        </h2>
+        <p class="text-sm sm:text-base text-[#6e635e] mt-1">
+          رسالة أول يوم من العام الجديد ٢٠٢٧
+        </p>
+      </header>
+
+      <!-- 1. التهنئة ببداية ٢٠٢٧ -->
+      <p class="paragraph text-[1.22rem] sm:text-[1.48rem] leading-[2.15] text-center">
+        كل عام وأنتِ بخير يا نور عيني، وكل عام وأنتِ أجمل ما في السنة وأصدق ما عرفته روحي. أحببت أن أكون أول من يطرق باب عامكِ الجديد، لا بكلمات عابرة، بل بقلب يقف أمامكِ بكل صدق وامتنان.
+      </p>
+
+      <!-- 2. الاعتذار الصادق وطلب السماح -->
+      <p class="paragraph text-[1.22rem] sm:text-[1.48rem] leading-[2.15] text-center">
+        قبل أن أطلب منكِ أي شيء في هذه السنة، أقف أمامكِ معتذراً عن كل لحظة قصّرت فيها، وعن كل كلمة أو زلّة أو خطأ ترك في قلبكِ أثراً لم تكوني تستحقينه. الماضي لم يكن يوماً دليلاً على قلة حبي، لكنه كان نقصاً في تقديري، وأسألكِ بقلبكِ الكبير أن تسامحيني على ما مضى.
+      </p>
+
+      <!-- 3. وعود التعويض في المستقبل -->
+      <p class="paragraph text-[1.22rem] sm:text-[1.48rem] leading-[2.15] text-center">
+        أعدكِ في ٢٠٢٧ أن أُعوّضكِ عن كل تعب وكل دمعة وكل انتظار؛ أعدكِ بأفعال تسبق الكلام، وصبر يليق بحنانكِ، واهتمام يجعل قلبكِ يطمئن أن ما فات لن يتكرر، وأن ما هو آتٍ أرقى وأجمل مما تخيلتِ.
+      </p>
+
+      <!-- 4. فيض المشاعر والحب -->
+      <p class="paragraph text-[1.22rem] sm:text-[1.48rem] leading-[2.15] text-center">
+        أحبكِ حباً يفيض عن الوصف؛ أنتِ السكينة التي أعود إليها حين يثقل العالم، والضحكة التي تضيء أيامي، والنعمة التي أحمد الله عليها في كل حين. قربكِ يعلمني معنى أن يكون للإنسان وطن حيّ ينبض باسمه.
+      </p>
+
+      <!-- 5. الدعاء بالثبات وإكمال العمر معاً -->
+      <p class="paragraph text-[1.22rem] sm:text-[1.48rem] leading-[2.15] text-center">
+        أسأل الله أن يجعل هذه السنة فاتحة خير وتوفيق لنا معاً، وأن تقوى فيها محبتنا وتثبت خطواتنا، حتى نكمل مشوارنا بيدين متماسكتين ونختم العمر لبعضنا كما تمنّت قلوبنا.
+      </p>
+
+      <!-- التوقيع -->
+      <div id="signature" class="signature text-center pt-2 text-lg sm:text-xl font-bold text-[#5c1018]">
+        دمتِ لي نوراً لا ينطفئ — من أيهم
+      </div>
+    </article>
+  </main>
+
+  <!-- الختم الشمعي المتحرك -->
+  <div id="sealDock" class="seal-dock">
+    <button id="sealBtn" type="button" class="wax-seal font-ui text-sm font-bold" aria-label="فتح الرسالة">
+      <span class="-translate-y-4 text-[11px] tracking-wide">افتحي</span>
+    </button>
+  </div>
+
+  <!-- إشعار منبثق -->
+  <div id="toast" role="status" aria-live="polite" class="toast font-ui">تم نسخ الرسالة</div>
+
+  <script>
+    (function () {
+      const sealBtn = document.getElementById("sealBtn");
+      const sealDock = document.getElementById("sealDock");
+      const cover = document.getElementById("cover");
+      const letter = document.getElementById("letter");
+      const signature = document.getElementById("signature");
+      const revealAllBtn = document.getElementById("revealAllBtn");
+      const copyBtn = document.getElementById("copyBtn");
+      const resetBtn = document.getElementById("resetBtn");
+      const toast = document.getElementById("toast");
+      const paragraphs = Array.from(document.querySelectorAll(".paragraph"));
+
+      let timers = [];
+      let isOpened = false;
+
+      function clearTimers() {
+        timers.forEach((id) => clearTimeout(id));
+        timers = [];
+      }
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toast.classList.remove("show"), 2200);
+      }
+
+      function openLetter(instant) {
+        clearTimers();
+        isOpened = true;
+        cover.classList.add("is-hidden");
+        sealDock.classList.add("docked");
+        letter.classList.remove("hidden");
+        letter.classList.add("flex");
+
+        if (instant) {
+          paragraphs.forEach((p) => p.classList.add("shown"));
+          signature.classList.add("shown");
+          return;
+        }
+
+        paragraphs.forEach((p, idx) => {
+          const timer = setTimeout(() => p.classList.add("shown"), 550 + idx * 1150);
+          timers.push(timer);
+        });
+
+        const sigTimer = setTimeout(
+          () => signature.classList.add("shown"),
+          550 + paragraphs.length * 1150
+        );
+        timers.push(sigTimer);
+      }
+
+      function resetLetter() {
+        clearTimers();
+        isOpened = false;
+        paragraphs.forEach((p) => p.classList.remove("shown"));
+        signature.classList.remove("shown");
+        letter.classList.add("hidden");
+        letter.classList.remove("flex");
+        sealDock.classList.remove("docked");
+        cover.classList.remove("is-hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      sealBtn.addEventListener("click", () => {
+        if (!isOpened) {
+          openLetter(false);
+        } else {
+          window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+        }
+      });
+
+      revealAllBtn.addEventListener("click", () => openLetter(true));
+      resetBtn.addEventListener("click", resetLetter);
+
+      copyBtn.addEventListener("click", () => {
+        const text =
+          paragraphs.map((p) => p.textContent.trim()).join("\n\n") +
+          "\n\n" +
+          signature.textContent.trim();
+
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+
+        try {
+          document.execCommand("copy");
+          showToast("تم نسخ الرسالة");
+        } catch (err) {
+          showToast("تعذر النسخ التلقائي");
+        } finally {
+          document.body.removeChild(textarea);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
